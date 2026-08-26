@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anandha Kannan — Data Scientist &amp; ML Engineer</title>
+<meta name="description" content="Anandha Kannan — Aspiring Data Scientist &amp; Machine Learning Engineer. Python, SQL, ML pipelines, EDA, predictive modeling. Portfolio, projects &amp; contact.">
+<meta name="keywords" content="Anandha Kannan, Data Scientist, Machine Learning Engineer, Python Developer, Data Analyst, Portfolio">
+<meta name="author" content="Anandha Kannan">
+<link rel="canonical" href="https://anandhakannanm.github.io/">
+<meta property="og:title" content="Anandha Kannan — Data Scientist & ML Engineer">
+<meta property="og:description" content="Portfolio of Anandha Kannan — Machine Learning projects, skills and experience.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #08070d;
+    --glass: rgba(255,255,255,0.045);
+    --glass-hover: rgba(255,255,255,0.075);
+    --border: rgba(255,255,255,0.09);
+    --border-hover: rgba(255,255,255,0.18);
+    --ink: #f4f2fb;
+    --ink-dim: #a5a0b8;
+    --muted: #6b6680;
+    --violet: #8b7cff;
+    --pink: #ff6fa5;
+    --cyan: #5ce1e6;
+    --lime: #baff6b;
+    --grad: linear-gradient(120deg, var(--violet), var(--pink));
+    --radius: 20px;
+    --maxw: 1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif; line-height:1.6;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif; margin:0; font-weight:600; letter-spacing:-0.02em;}
+  ::selection{background:rgba(139,124,255,0.35); color:var(--ink);}
+
+  /* animated mesh background */
+  .mesh{position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;}
+  .blob{position:absolute; border-radius:50%; filter:blur(90px); opacity:0.35;}
+  .blob1{width:520px; height:520px; background:var(--violet); top:-160px; left:-120px; animation:float1 22s ease-in-out infinite;}
+  .blob2{width:460px; height:460px; background:var(--pink); top:280px; right:-160px; animation:float2 26s ease-in-out infinite;}
+  .blob3{width:400px; height:400px; background:var(--cyan); bottom:-140px; left:35%; animation:float3 24s ease-in-out infinite; opacity:0.22;}
+  @keyframes float1{0%,100%{transform:translate(0,0);}50%{transform:translate(60px,80px);}}
+  @keyframes float2{0%,100%{transform:translate(0,0);}50%{transform:translate(-70px,60px);}}
+  @keyframes float3{0%,100%{transform:translate(0,0);}50%{transform:translate(50px,-50px);}}
+  .noise{position:fixed; inset:0; z-index:1; pointer-events:none; opacity:0.025;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+  main{position:relative; z-index:2;}
+
+  /* glass card base */
+  .glass{
+    background:var(--glass); border:1px solid var(--border); border-radius:var(--radius);
+    backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+    transition:border-color .25s, background .25s, transform .25s;
+  }
+  .glass:hover{border-color:var(--border-hover); background:var(--glass-hover);}
+
+  /* NAV */
+  header.site{position:fixed; top:0; left:0; right:0; z-index:200; padding:18px 24px;}
+  .nav{
+    max-width:var(--maxw); margin:0 auto; display:flex; align-items:center; justify-content:space-between;
+    padding:12px 20px; border-radius:999px;
+  }
+  .nav .mark{font-family:'Space Grotesk',sans-serif; font-size:15px; font-weight:700;}
+  .nav .mark .dot{color:var(--violet);}
+  .nav ul{list-style:none; display:flex; gap:26px; margin:0; padding:0;}
+  .nav a{font-size:13.5px; text-decoration:none; color:var(--ink-dim); transition:color .2s; font-weight:500;}
+  .nav a:hover{color:var(--ink);}
+  .nav .resume-btn{
+    font-size:13px; font-weight:600; padding:9px 18px; border-radius:999px;
+    background:var(--grad); color:#08070d; text-decoration:none;
+  }
+  @media (max-width:860px){ .nav ul{display:none;} }
+
+  /* HERO */
+  .hero{padding:150px 0 60px; position:relative;}
+  .hero-top{display:flex; align-items:center; gap:10px; margin-bottom:26px;}
+  .badge{
+    display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:500;
+    padding:7px 14px; border-radius:999px; color:var(--lime);
+  }
+  .badge .dot{width:6px; height:6px; border-radius:50%; background:var(--lime); animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+  .hero h1{
+    font-size:clamp(40px,6.5vw,74px); line-height:1.02; margin-bottom:20px;
+  }
+  .hero h1 .grad{
+    background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p.lede{color:var(--ink-dim); font-size:18px; max-width:56ch; margin-bottom:32px;}
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-size:14px; font-weight:600; padding:14px 26px; border-radius:14px; text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px; transition:transform .2s, box-shadow .2s;
+  }
+  .btn-primary{background:var(--grad); color:#08070d;}
+  .btn-primary:hover{transform:translateY(-3px); box-shadow:0 12px 30px -8px rgba(139,124,255,0.5);}
+  .btn-ghost{color:var(--ink); border:1px solid var(--border);}
+  .btn-ghost:hover{border-color:var(--border-hover); transform:translateY(-3px);}
+
+  /* BENTO GRID */
+  .bento{display:grid; grid-template-columns:repeat(12,1fr); gap:16px; margin-top:64px;}
+  .bento .cell{padding:26px; position:relative; overflow:hidden;}
+  .span-8{grid-column:span 8;}
+  .span-4{grid-column:span 4;}
+  .span-6{grid-column:span 6;}
+  .span-3{grid-column:span 3;}
+  .span-12{grid-column:span 12;}
+  @media (max-width:900px){
+    .bento{grid-template-columns:repeat(6,1fr);}
+    .span-8,.span-6,.span-4,.span-3,.span-12{grid-column:span 6;}
+  }
+
+  .stat-num{font-family:'Space Grotesk',sans-serif; font-size:40px; font-weight:700; line-height:1;}
+  .stat-label{font-size:12.5px; color:var(--muted); margin-top:8px; text-transform:uppercase; letter-spacing:0.04em;}
+  .cell-label{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px; font-weight:600;}
+
+  .about-cell p{color:var(--ink-dim); font-size:15.5px; margin:0 0 12px;}
+  .about-cell p:last-child{margin-bottom:0;}
+  .about-cell strong{color:var(--ink); font-weight:600;}
+
+  .status-cell{display:flex; flex-direction:column; justify-content:space-between; height:100%;}
+  .status-cell .avail{font-family:'Space Grotesk',sans-serif; font-size:22px; font-weight:600; color:var(--lime); margin-top:6px;}
+
+  /* SECTIONS */
+  section{padding:80px 0;}
+  .section-head{display:flex; align-items:baseline; gap:14px; margin-bottom:36px;}
+  .section-head .num{font-family:'Space Grotesk',sans-serif; font-size:14px; color:var(--muted); font-weight:600;}
+  .section-head h2{font-size:clamp(26px,3.4vw,36px);}
+
+  /* SKILLS bento chips */
+  .skill-bento{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  @media (max-width:860px){.skill-bento{grid-template-columns:1fr;}}
+  .skill-cell{padding:24px;}
+  .skill-cell h3{font-size:14px; margin-bottom:16px; display:flex; align-items:center; gap:8px;}
+  .skill-cell h3 .sw{width:8px; height:8px; border-radius:2px;}
+  .chip-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    font-size:12.5px; color:var(--ink-dim); border:1px solid var(--border); padding:7px 12px;
+    border-radius:999px; transition:border-color .2s, color .2s;
+  }
+  .chip:hover{border-color:var(--violet); color:var(--ink);}
+
+  /* EXPERIENCE */
+  .exp-cell{padding:32px;}
+  .exp-top{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:18px;}
+  .exp-role{font-size:22px; font-family:'Space Grotesk',sans-serif; font-weight:600;}
+  .exp-org{color:var(--violet); font-size:14px; margin-top:4px; font-weight:500;}
+  .exp-when{font-size:12.5px; color:var(--muted); border:1px solid var(--border); padding:6px 12px; border-radius:999px; white-space:nowrap;}
+  .exp-list{margin:0; padding-left:20px; color:var(--ink-dim); font-size:15px;}
+  .exp-list li{margin-bottom:9px;}
+
+  /* PROJECTS */
+  .proj-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  @media (max-width:860px){.proj-grid{grid-template-columns:1fr;}}
+  .proj-cell{padding:28px; display:flex; flex-direction:column; height:100%;}
+  .proj-num{font-family:'Space Grotesk',sans-serif; font-size:13px; color:var(--pink); font-weight:600; margin-bottom:14px;}
+  .proj-cell h3{font-size:21px; margin-bottom:14px;}
+  .proj-cell ul{margin:0 0 18px; padding-left:18px; color:var(--ink-dim); font-size:14.5px; flex:1;}
+  .proj-cell ul li{margin-bottom:8px;}
+  .tag-row{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:16px;}
+  .tag{font-size:11.5px; background:rgba(139,124,255,0.14); color:var(--violet); padding:5px 10px; border-radius:6px; font-weight:500;}
+  .proj-link{
+    font-size:13px; font-weight:600; text-decoration:none; color:var(--ink);
+    display:inline-flex; align-items:center; gap:6px; margin-top:auto;
+  }
+  .proj-link .arrow{transition:transform .2s;}
+  .proj-link:hover .arrow{transform:translate(3px,-3px);}
+
+  /* CERTS */
+  .cert-subhead{font-size:13px; color:var(--cyan); font-weight:600; margin:32px 0 14px; text-transform:uppercase; letter-spacing:0.04em;}
+  .cert-subhead:first-child{margin-top:0;}
+  .cert-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px;}
+  .cert-card{
+    padding:18px 20px; text-decoration:none; display:flex; flex-direction:column; gap:4px;
+  }
+  .cert-card .cname{font-size:14.5px; color:var(--ink); font-weight:600;}
+  .cert-card .cissuer{font-size:12px; color:var(--muted); margin-top:2px;}
+  .cert-card .cverify{font-size:11px; color:var(--pink); margin-top:8px; font-weight:600;}
+
+  /* EDUCATION */
+  .edu-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media (max-width:860px){.edu-grid{grid-template-columns:1fr;}}
+  .edu-cell{padding:26px;}
+  .edu-cell h3{font-size:17px; margin-bottom:8px;}
+  .edu-cell .org{font-size:13px; color:var(--ink-dim);}
+  .edu-cell .tag{margin-top:14px; display:inline-block;}
+
+  /* CONTACT */
+  footer{padding:90px 0 40px; position:relative; z-index:2;}
+  .contact-hero{text-align:center; max-width:640px; margin:0 auto 48px;}
+  .contact-hero h2{font-size:clamp(30px,5vw,46px); margin-bottom:16px;}
+  .contact-hero p{color:var(--ink-dim); font-size:16px;}
+  .contact-links{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-bottom:56px;}
+  .clink{
+    display:flex; flex-direction:column; gap:6px; padding:20px; text-decoration:none;
+  }
+  .clink .label{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em;}
+  .clink .value{font-size:14.5px; color:var(--ink); font-weight:500;}
+  .foot-bottom{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+    border-top:1px solid var(--border); padding-top:24px; font-size:12px; color:var(--muted);
+  }
+
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--violet); outline-offset:3px; border-radius:6px;}
+</style>
+</head>
+<body>
+
+<div class="mesh"><div class="blob blob1"></div><div class="blob blob2"></div><div class="blob blob3"></div></div>
+<div class="noise"></div>
+
+<header class="site">
+  <nav class="nav glass">
+    <div class="mark">anandha<span class="dot">.</span>kannan</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certs">Certs</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="resume-btn" href="#contact">Hire me</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="badge glass"><span class="dot"></span>Immediately available</div>
+    </div>
+    <h1>Turning raw data<br>into <span class="grad">real decisions.</span></h1>
+    <p class="lede">I'm Anandha Kannan — a Data Scientist &amp; ML Engineer who builds end-to-end pipelines with Python, SQL and scikit-learn. Currently a Data Scientist Intern, shipping churn and predictive-maintenance systems into production-ready dashboards.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#contact">Let's talk →</a>
+      <a class="btn btn-ghost glass" href="#projects">See my work</a>
+    </div>
+
+    <div class="bento">
+      <div class="cell glass span-4 reveal status-cell">
+        <div>
+          <div class="cell-label">Current status</div>
+          <div class="avail">Open to work</div>
+        </div>
+        <div class="cell-label" style="margin-top:16px;">MCA · Rathinam Technical Campus</div>
+      </div>
+      <div class="cell glass span-4 reveal">
+        <div class="cell-label">Projects shipped</div>
+        <div class="stat-num">2+</div>
+        <div class="stat-label">ML systems, end to end</div>
+      </div>
+      <div class="cell glass span-4 reveal">
+        <div class="cell-label">Certifications</div>
+        <div class="stat-num">13</div>
+        <div class="stat-label">Coursera · IBM · GUVI &amp; more</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head"><span class="num">01</span><h2>About</h2></div>
+    <div class="bento">
+      <div class="cell glass span-8 reveal about-cell">
+        <div class="cell-label">Who I am</div>
+        <p>I'm an aspiring <strong>Data Scientist</strong> with a strong foundation in Python, SQL, statistics and machine learning. I like the full loop of a data problem — cleaning messy inputs, exploring what the data actually says, building models that hold up under evaluation, and explaining results in plain language.</p>
+        <p>Right now I'm a Data Scientist Intern at <strong>Vidaamuyarchi Technologies</strong>, and I'm currently pursuing my <strong>MCA at Rathinam Technical Campus</strong>. Outside work, I ship projects on GitHub, publish notebooks on Kaggle, and experiment with models on Hugging Face.</p>
+      </div>
+      <div class="cell glass span-4 reveal">
+        <div class="cell-label">Focus areas</div>
+        <div class="chip-row" style="margin-top:14px;">
+          <span class="chip">EDA</span><span class="chip">Predictive Modeling</span>
+          <span class="chip">ML Pipelines</span><span class="chip">Dashboards</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head"><span class="num">02</span><h2>Skills</h2></div>
+    <div class="skill-bento">
+      <div class="cell glass skill-cell reveal">
+        <h3><span class="sw" style="background:var(--violet);"></span>Languages &amp; Query</h3>
+        <div class="chip-row"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">MySQL</span></div>
+      </div>
+      <div class="cell glass skill-cell reveal">
+        <h3><span class="sw" style="background:var(--pink);"></span>ML &amp; Modeling</h3>
+        <div class="chip-row">
+          <span class="chip">Scikit-learn</span><span class="chip">Classification</span><span class="chip">Regression</span>
+          <span class="chip">Feature Engineering</span><span class="chip">Model Evaluation</span>
+        </div>
+      </div>
+      <div class="cell glass skill-cell reveal">
+        <h3><span class="sw" style="background:var(--cyan);"></span>Data &amp; Visualization</h3>
+        <div class="chip-row">
+          <span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Matplotlib</span>
+          <span class="chip">Seaborn</span><span class="chip">Streamlit</span><span class="chip">Excel</span><span class="chip">Power BI</span>
+        </div>
+      </div>
+      <div class="cell glass skill-cell reveal">
+        <h3><span class="sw" style="background:var(--lime);"></span>Tools &amp; Workflow</h3>
+        <div class="chip-row"><span class="chip">Jupyter</span><span class="chip">Git</span><span class="chip">GitHub</span></div>
+      </div>
+      <div class="cell glass skill-cell reveal">
+        <h3><span class="sw" style="background:var(--violet);"></span>Core Concepts</h3>
+        <div class="chip-row">
+          <span class="chip">Data Cleaning</span><span class="chip">EDA</span><span class="chip">Statistical Analysis</span>
+          <span class="chip">Business Analytics</span>
+        </div>
+      </div>
+      <div class="cell glass skill-cell reveal">
+        <h3><span class="sw" style="background:var(--pink);"></span>Working Style</h3>
+        <div class="chip-row">
+          <span class="chip">Analytical Thinking</span><span class="chip">Problem Solving</span>
+          <span class="chip">Communication</span><span class="chip">Adaptability</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head"><span class="num">03</span><h2>Experience</h2></div>
+    <div class="cell glass exp-cell reveal">
+      <div class="exp-top">
+        <div>
+          <div class="exp-role">Data Scientist Intern</div>
+          <div class="exp-org">Vidaamuyarchi Technologies</div>
+        </div>
+        <div class="exp-when">Feb 2026 — Present</div>
+      </div>
+      <ul class="exp-list">
+        <li>Developed and optimized ML models using Python, Scikit-learn, Pandas and NumPy for real-world business datasets.</li>
+        <li>Ran data cleaning, preprocessing, EDA and visualization to surface trends and actionable insights.</li>
+        <li>Used SQL, Excel and Power BI to build interactive dashboards for data-driven decisions.</li>
+        <li>Helped build predictive models and evaluate them against standard ML metrics.</li>
+        <li>Worked with mentors and teammates to improve analytical workflows and reporting.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head"><span class="num">04</span><h2>Projects</h2></div>
+    <div class="proj-grid">
+      <div class="cell glass proj-cell reveal">
+        <div class="proj-num">Project 01</div>
+        <h3>Customer Churn Prediction System</h3>
+        <ul>
+          <li>End-to-end system to flag customers likely to churn and support retention strategy.</li>
+          <li>Cleaned data, engineered features, ran EDA to understand churn drivers.</li>
+          <li>Built and compared classification models on Accuracy, Precision, Recall and F1-score.</li>
+          <li>Structured as a full pipeline: train → test → evaluate → optimize.</li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span><span class="tag">Seaborn</span>
+        </div>
+        <a class="proj-link" href="https://github.com/Anandha-kannanm/customer_churn_system" target="_blank" rel="noopener">View repository <span class="arrow">↗</span></a>
+      </div>
+      <div class="cell glass proj-cell reveal">
+        <div class="proj-num">Project 02</div>
+        <h3>Manufacturing Predictive Maintenance System</h3>
+        <ul>
+          <li>Predicts machine failures from industrial sensor data before they happen.</li>
+          <li>Handled missing values, feature scaling and cleaning on noisy sensor streams.</li>
+          <li>Compared Logistic Regression, Decision Tree and Random Forest for failure prediction.</li>
+          <li>Improved results through feature engineering and selection.</li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span>
+        </div>
+        <a class="proj-link" href="https://github.com/Anandha-kannanm/Manufacturing-Predictive-Maintenance-System" target="_blank" rel="noopener">View repository <span class="arrow">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <div class="section-head"><span class="num">05</span><h2>Certifications</h2></div>
+
+    <div class="cert-subhead">Python for Everybody Specialization — University of Michigan</div>
+    <div class="cert-grid">
+      <a class="cell glass cert-card reveal" href="https://coursera.org/verify/DQKCL71N4N49" target="_blank" rel="noopener"><div class="cname">Programming for Everybody</div><div class="cissuer">Univ. of Michigan · Aug 2026</div><div class="cverify">Verify →</div></a>
+      <a class="cell glass cert-card reveal" href="https://coursera.org/verify/MGI4APSZN2PE" target="_blank" rel="noopener"><div class="cname">Python Data Structures</div><div class="cissuer">Univ. of Michigan · Aug 2026</div><div class="cverify">Verify →</div></a>
+      <a class="cell glass cert-card reveal" href="https://coursera.org/verify/L37LVQZCC52H" target="_blank" rel="noopener"><div class="cname">Using Python to Access Web Data</div><div class="cissuer">Univ. of Michigan · Aug 2026</div><div class="cverify">Verify →</div></a>
+      <a class="cell glass cert-card reveal" href="https://coursera.org/verify/8MNVE7PTRF1A" target="_blank" rel="noopener"><div class="cname">Using Databases with Python</div><div class="cissuer">Univ. of Michigan · Aug 2026</div><div class="cverify">Verify →</div></a>
+      <a class="cell glass cert-card reveal" href="https://coursera.org/verify/M1FGUO60SOE9" target="_blank" rel="noopener"><div class="cname">Capstone: Retrieving, Processing &amp; Visualizing Data with Python</div><div class="cissuer">Univ. of Michigan · Aug 2026</div><div class="cverify">Verify →</div></a>
+    </div>
+
+    <div class="cert-subhead">Other Coursera Courses</div>
+    <div class="cert-grid">
+      <a class="cell glass cert-card reveal" href="https://coursera.org/verify/WXGCO9NNYNZR" target="_blank" rel="noopener"><div class="cname">SQL for Data Science</div><div class="cissuer">UC Davis · Aug 2026</div><div class="cverify">Verify →</div></a>
+      <a class="cell glass cert-card reveal" href="https://coursera.org/verify/IT9IAR01M7QI" target="_blank" rel="noopener"><div class="cname">C for Everyone, Part 1</div><div class="cissuer">UC Santa Cruz · Aug 2026</div><div class="cverify">Verify →</div></a>
+      <a class="cell glass cert-card reveal" href="https://coursera.org/verify/31IGSNY7DHHK" target="_blank" rel="noopener"><div class="cname">C for Everyone, Part 2</div><div class="cissuer">UC Santa Cruz · Aug 2026</div><div class="cverify">Verify →</div></a>
+      <a class="cell glass cert-card reveal" href="https://coursera.org/verify/7ROISKD5CPW6" target="_blank" rel="noopener"><div class="cname">Design Thinking and Innovation</div><div class="cissuer">IIT Bombay · Aug 2026</div><div class="cverify">Verify →</div></a>
+    </div>
+
+    <div class="cert-subhead">Other Certifications</div>
+    <div class="cert-grid">
+      <div class="cell glass cert-card reveal"><div class="cname">Python Programming</div><div class="cissuer">GUVI · 2025</div></div>
+      <div class="cell glass cert-card reveal"><div class="cname">AI Fundamentals</div><div class="cissuer">IBM · 2025</div></div>
+      <div class="cell glass cert-card reveal"><div class="cname">Python Programming Program</div><div class="cissuer">Skill India Digital Hub · 2025</div></div>
+      <div class="cell glass cert-card reveal"><div class="cname">Beginner Full Stack Developer</div><div class="cissuer">Great Learning · 2025</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head"><span class="num">06</span><h2>Education</h2></div>
+    <div class="edu-grid">
+      <div class="cell glass edu-cell reveal">
+        <h3>Master of Computer Applications (MCA)</h3>
+        <div class="org">Rathinam Technical Campus</div>
+        <span class="tag">Currently pursuing</span>
+      </div>
+      <div class="cell glass edu-cell reveal">
+        <h3>Bachelor of Computer Applications (BCA)</h3>
+        <div class="org">G.T.N Arts College (Autonomous), Dindigul — affiliated to Madurai Kamaraj University · 2026</div>
+        <span class="tag">CGPA 8.0 / 10.0</span>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-hero">
+      <div class="section-head" style="justify-content:center;"><span class="num">07</span><h2>Let's build something.</h2></div>
+      <p>Open to entry-level Data Scientist / ML Engineer roles. Reach out on any of these — I reply fast.</p>
+    </div>
+    <div class="contact-links">
+      <a class="cell glass clink" href="mailto:anandhakannanm001@gmail.com"><span class="label">Email</span><span class="value">anandhakannanm001@gmail.com</span></a>
+      <a class="cell glass clink" href="https://linkedin.com/in/anandha-kannanm" target="_blank" rel="noopener"><span class="label">LinkedIn</span><span class="value">anandha-kannanm</span></a>
+      <a class="cell glass clink" href="https://github.com/Anandhakannanm" target="_blank" rel="noopener"><span class="label">GitHub</span><span class="value">Anandhakannanm</span></a>
+      <a class="cell glass clink" href="https://kaggle.com/anand2332" target="_blank" rel="noopener"><span class="label">Kaggle</span><span class="value">anand2332</span></a>
+      <a class="cell glass clink" href="https://huggingface.co/Anandha-kannanm" target="_blank" rel="noopener"><span class="label">Hugging Face</span><span class="value">Anandha-kannanm</span></a>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Anandha Kannan</span>
+      <span>Designed &amp; built with curiosity</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
